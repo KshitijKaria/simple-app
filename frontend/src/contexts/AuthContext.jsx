@@ -5,15 +5,7 @@ const AuthContext = createContext(null);
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
 
-/*
- * This provider should export a `user` context state that is 
- * set (to non-null) when:
- *     1. a hard reload happens while a user is logged in.
- *     2. the user just logged in.
- * `user` should be set to null when:
- *     1. a hard reload happens when no users are logged in.
- *     2. the user just logged out.
- */
+
 export const AuthProvider = ({ children }) => {
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
@@ -140,3 +132,5 @@ export const AuthProvider = ({ children }) => {
 export const useAuth = () => {
     return useContext(AuthContext);
 };
+
+// Code was developed with the assistance of OpenAI's GPT-5 model
